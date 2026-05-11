@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Aquarium Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <div class="min-h-screen flex">
+
+        <!-- SIDEBAR -->
+        <aside class="hidden md:block sticky top-0 w-60 bg-teal-800 min-h-screen p-8">
+
+            <h1 id="dashboardTitle" class="text-4xl font-semibold mb-12 leading-tight">
+                Smart<br>
+                Aquarium
+            </h1>
+
+            <nav class="space-y-6 text-lg">
+                <a href="#" class="block text-white hover:text-slate-300 transition">Dashboard</a>
+                <a href="#" class="block text-white font-semibold hover:text-slate-300 transition">Water Sensors</a>
+                <a href="#" class="block text-white hover:text-slate-300 transition">Feed Schedule</a>
+                <a href="#" class="block text-white hover:text-slate-300 transition">Settings</a>
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 p-8">
+
+            <!-- HEADER -->
+            <header class="mb-10">
+
+                <h2 class="text-5xl font-bold mb-4">
+                    Dashboard
+                </h2>
+
+                <p class="text-slate-400 text-xl mb-6">
+                    Smart aquarium monitoring system
+                </p>
+
+                <button
+                    id="systemButton"
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-semibold transition"
+                >
+                    System ON
+                </button>
+
+            </header>
+
+            <!-- WIDGET GRID -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mb-8">
+
+                <article class="bg-slate-800 rounded-3xl p-6 h-44">
+                    <p class="text-slate-400 text-lg mb-6">
+                        Water Temperature
+                    </p>
+
+                    <div class="flex items-center gap-4">
+                        <h2 id="temperatureValue" class="text-6xl font-bold text-white">
+                            24°C
+                        </h2>
+
+                        <div class="w-4 h-4 bg-orange-400 rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="bg-slate-800 rounded-3xl p-6 h-44">
+                    <p class="text-slate-400 text-lg mb-6">
+                        Water pH
+                    </p>
+
+                    <div class="flex items-center gap-4">
+                        <h3 id="phValue" class="text-6xl font-bold">
+                            7.2
+                        </h3>
+
+                        <div class="w-4 h-4 bg-teal-400 rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="bg-slate-800 rounded-3xl p-6 h-44">
+                    <p class="text-slate-400 text-lg mb-6">
+                        Water Level
+                    </p>
+
+                    <div class="flex items-center gap-4">
+                        <h3 id="waterLevelValue" class="text-6xl font-bold">
+                            86%
+                        </h3>
+
+                        <div class="w-4 h-4 bg-sky-400 rounded-full"></div>
+                    </div>
+                </article>
+
+                <article class="bg-slate-800 rounded-3xl p-6 h-44">
+                    <p class="text-slate-400 text-lg mb-6">
+                        Filter Status
+                    </p>
+
+                    <div class="flex items-center gap-4">
+                        <h3 id="filterStatus" class="text-5xl font-bold">
+                            ONLINE
+                        </h3>
+
+                        <div id="filterDot" class="w-4 h-4 bg-green-500 rounded-full"></div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- FEED SCHEDULE -->
+            <section class="bg-slate-800 rounded-3xl p-8 max-w-4xl">
+
+                <h3 class="text-4xl font-semibold mb-4">
+                    Feed Schedule
+                </h3>
+
+                <p class="text-slate-400 text-lg mb-10">
+                    Automatic feeding activity
+                </p>
+
+                <div class="relative">
+
+                    <svg viewBox="0 0 600 220" class="w-full h-72">
+
+                        <polyline
+                            id="feedLine"
+                            points="40,140 180,90 300,125 420,80 540,115"
+                            fill="none"
+                            stroke="#14b8a6"
+                            stroke-width="6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                        <circle cx="40" cy="140" r="7" fill="#fb923c" />
+                        <circle cx="180" cy="90" r="7" fill="#fb923c" />
+                        <circle cx="300" cy="125" r="7" fill="#fb923c" />
+                        <circle cx="420" cy="80" r="7" fill="#fb923c" />
+                        <circle cx="540" cy="115" r="7" fill="#fb923c" />
+
+                        <text x="20" y="190" fill="#94a3b8" font-size="16">08:00</text>
+                        <text x="160" y="190" fill="#94a3b8" font-size="16">12:00</text>
+                        <text x="280" y="190" fill="#94a3b8" font-size="16">16:00</text>
+                        <text x="500" y="190" fill="#94a3b8" font-size="16">20:00</text>
+
+                    </svg>
+
+                </div>
+
+            </section>
+
+            <!-- SYSTEM LOGS -->
+            <section class="bg-slate-800 rounded-3xl p-8 max-w-4xl mt-8">
+
+                <h3 class="text-3xl font-semibold mb-6">
+                    System Logs
+                </h3>
+
+                <div
+                    id="logsContainer"
+                    class="space-y-4 text-slate-300"
+                ></div>
+
+            </section>
+
+            <!-- SETTINGS FORM -->
+            <section class="bg-slate-800 rounded-3xl p-8 max-w-4xl mt-8">
+
+                <h3 class="text-3xl font-semibold mb-6">
+                    Settings
+                </h3>
+
+                <form id="settingsForm" class="space-y-6">
+
+                    <div>
+                        <label class="block text-slate-300 mb-2">
+                            Aquarium Name
+                        </label>
+
+                        <input
+                            id="aquariumInput"
+                            type="text"
+                            placeholder="Enter aquarium name"
+                            class="w-full bg-slate-700 rounded-xl px-4 py-3 text-white outline-none"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-300 mb-2">
+                            Target Temperature
+                        </label>
+
+                        <input
+                            id="targetTempInput"
+                            type="number"
+                            placeholder="24"
+                            class="w-full bg-slate-700 rounded-xl px-4 py-3 text-white outline-none"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="bg-cyan-500 hover:bg-cyan-600 transition px-6 py-3 rounded-xl font-semibold"
+                    >
+                        Save Settings
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
